@@ -69,13 +69,13 @@ sequenceDiagram
 
 ```python
 class CalculatorI(Demo.Calculator):
-def sum(self, op1, op2, current=None):
-return op1 + op2
+  def sum(self, op1, op2, current=None):
+    return op1 + op2
 
 def div(self, op1, op2, current=None):
-if op2 == 0.0:
-raise Demo.DivisionByZero(reason="Division by zero")
-return op1 / op2
+  if op2 == 0.0:
+    raise Demo.DivisionByZero(reason="Division by zero")
+    return op1 / op2
 ```
 
 **Start server:**
