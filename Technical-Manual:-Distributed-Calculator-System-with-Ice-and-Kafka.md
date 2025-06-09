@@ -1,4 +1,3 @@
-# Technical Manual: Distributed Calculator System with Ice and Kafka
 
 ## 1. Introduction
 The distributed calculator system is a robust solution that combines the **Ice (Internet Communications Engine)** middleware with the **Apache Kafka** streaming platform to provide basic mathematical operations in a decoupled and scalable architecture.
