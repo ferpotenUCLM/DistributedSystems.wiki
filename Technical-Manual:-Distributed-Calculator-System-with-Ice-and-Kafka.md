@@ -11,16 +11,16 @@ The distributed calculator system is a robust solution that combines the **Ice (
 
 ## 2. System Architecture
 
-## 🔧 Tecnologías utilizadas
+### 🔧 Tecnologías utilizadas
 
-- **Apache Kafka** – Broker de mensajería para enviar/recibir solicitudes y respuestas.
-- **ZeroC Ice** – Middleware RPC para realizar operaciones remotas.
-- **Python / Java / C++** – (especifica lo que usas)
-- **Docker** (opcional) – Para despliegue y pruebas locales.
-
+- **Apache Kafka** – Messaging broker for sending/receiving requests and responses.
+- **ZeroC Ice** – RPC middleware for performing remote operations.
+- **Python / Java / C++** – (Specify what you're using)
+- **Docker** (optional) – For local deployment and testing.
 ---
 
-## 🔄 Flujo del sistema
+
+### 🔄 Flujo del sistema
 
 ```mermaid
 sequenceDiagram
