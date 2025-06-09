@@ -11,7 +11,7 @@ The distributed calculator system is a robust solution that combines the **Ice (
 
 ## 2. System Architecture
 
-### 🔧 Tecnologías utilizadas
+### 🔧 Used Technologies
 
 - **Apache Kafka** – Messaging broker for sending/receiving requests and responses.
 - **ZeroC Ice** – RPC middleware for performing remote operations.
@@ -36,6 +36,7 @@ sequenceDiagram
     Ice_Service-->>Gateway: 15.4
     Gateway-->>Kafka_Res: JSON Response (op1)
     Kafka_Res-->>Cliente: Entrega resultado
+```
 
 ### Communication Flow
 1. Client sends JSON request to topic `calculator_requests`
