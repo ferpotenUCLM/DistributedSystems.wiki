@@ -83,6 +83,9 @@ def div(self, op1, op2, current=None):
 python server.py
 ```
 
+![Captura de pantalla 2025-06-09 054123](https://github.com/user-attachments/assets/8fa60ddc-921d-4410-ab9c-8ec6909d5c9b)
+
+
 ### 4.2. Kafka Gateway (`gateway.py`)
 **Responsibility:** Acts as a bridge between Kafka and the Ice server.
 
@@ -106,6 +109,8 @@ response = {"id": req_id, "status": False, "error": str(e)}
 ```bash
 python gateway.py
 ```
+![Captura de pantalla 2025-06-09 054207](https://github.com/user-attachments/assets/002e3952-4282-448a-90e8-f6c3d5d9539e)
+
 
 ### 4.3. Client (Producer/Consumer)
 **Request Format:**
@@ -147,6 +152,9 @@ python gateway.py
 | Multiplication | `mult` | `op1`, `op2` |
 | Division | `div` | `op1`, `op2` |
 
+
+![Captura de pantalla 2025-06-09 055002](https://github.com/user-attachments/assets/344070e6-c090-4ca1-9e3e-bff11cb9adc0)
+
 ## 6. Advanced Configuration
 
 ### 6.1. Ice Server Endpoint
@@ -171,6 +179,7 @@ Change Ice port in `server.py`:
 adapter = self.communicator().createObjectAdapterWithEndpoints(
 "CalculatorAdapter", "default -p 10000")
 ```
+![Captura de pantalla 2025-06-09 053554](https://github.com/user-attachments/assets/d6f1c34c-db67-42da-8c0c-a41c95b857bf)
 
 ## 7. Usage Examples
 
