@@ -20,7 +20,7 @@ The distributed calculator system is a robust solution that combines the **Ice (
 ---
 
 
-### 🔄 Flujo del sistema
+### 🔄 Sequence Diagram in Mermaid
 
 ```mermaid
 sequenceDiagram
