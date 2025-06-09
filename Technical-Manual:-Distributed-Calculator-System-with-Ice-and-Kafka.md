@@ -185,4 +185,91 @@ echo {"id":"op2","operation":"div","args":{"op1":10.0,"op2":0.0}} | .\bin\window
 
 ### 7.2. Response Monitoring
 ```bash
-.\bin\windows\kafka-console-consumer.bat --topic calculator_responses -
+.\bin\windows\kafka-console-consumer.bat --topic calculator_responses --bootstrap-server localhost:9092 --from-beginning
+```
+
+### Expected Output:
+```json
+{"id":"op1","status":true,"result":15.4}
+{"id":"op2","status":false,"error":"Demo.DivisionByZero: reason: 'Division by zero'"}
+```
+
+## 8. Error Handling
+
+### Common Error Codes
+| Error | Probable Cause | Solution |
+|----------------------------|------------------------------------------|------------------------------|
+| `DivisionByZero` | Attempt to divide by zero | Validate operands before sending |
+| `OperationNotSupported` | Operation not implemented | Check operation name |
+| MissingOperands | Missing operands in the request | Check JSON structure |
+| ConnectionRefused | Ice server unavailable | Check if server.py is running |
+| KafkaTimeoutError | Kafka is not responding | Check Kafka broker status |
+
+## 9. Testing and Validation
+
+### Automated Test Suite
+```bash
+# Testing for valid operations
+python -m unittest test_operations.py
+
+# Error handling testing
+python -m unittest test_error_handling.py
+```
+
+### Manual Testing
+```bash
+# Load testing (run in a separate terminal)
+python stress_test.py --requests 1000 --threads 4
+```
+
+## 10. Future Enhancements
+
+1. **Support for advanced operations**:
+- Boosting
+- Roots
+- Trigonometric functions
+
+2. **Authentication and Security**:
+- SSL/TLS for communication with Kafka
+- Authentication using JWT tokens
+
+3. **Monitoring and Logging**:
+- Prometheus/Grafana integration
+- Structured logs in JSON format
+
+4. **Horizontal Scalability**:
+- Load balancing between multiple gateway instances
+- Topic partitioning in Kafka
+
+## 11. Troubleshooting
+
+### Problem: No responses received
+**Diagnostic steps:**
+1. Verify that the Ice server is running
+2. Verify that the gateway is processing messages
+3. Confirm that the topics exist in Kafka:
+```bash
+.\bin\windows\kafka-topics.bat --list --bootstrap-server localhost:9092
+```
+4. Inspect messages in the topics:
+```bash
+.\bin\windows\kafka-console-consumer.bat --topic calculator_requests --bootstrap-server localhost:9092 --from-beginning
+```
+
+### Problem: Slow operations
+**Possible Solutions:**
+- Increase the number of partitions in Kafka:
+```bash
+.\bin\windows\kafka-topics.bat --alter --topic calculator_requests --partitions 3 --bootstrap-server localhost:9092
+```
+- Run multiple gateway instances
+- Optimize Ice configuration (thread pool)
+
+## 12. Conclusion
+This system demonstrates a modern architecture that combines Ice's strengths for efficient RPCs with Kafka's scalability and resilience. The decoupled design allows for:
+- Independent component upgrades
+- Horizontal scalability
+- Fault tolerance
+- Easy integration with new clients
+
+The system is ready to be deployed in production environments with appropriate security and monitoring configurations.
