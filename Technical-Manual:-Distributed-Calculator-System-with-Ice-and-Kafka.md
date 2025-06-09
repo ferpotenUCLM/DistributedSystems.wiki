@@ -251,6 +251,94 @@ python stress_test.py --requests 1000 --threads 4
 - Topic partitioning in Kafka
 
 ## 11. Troubleshooting
+To start the Kafka broker on your computer so that the gateway can function properly, follow these steps:
+
+---
+
+### **1. Start Kafka services**
+Kafka requires **Zookeeper** (its coordination service) to be running before starting the broker.
+
+#### **A. Start Zookeeper**
+Open a terminal and run:
+``` tap
+# Located in the Kafka installation directory.
+bin/zookeeper-server-start.sh config/zookeeper.properties
+```
+*Note*: On Windows, use `.bat` instead of `.sh`:
+``` cmd
+bin\windows\zookeeper-server-start.bat config\zookeeper.properties
+```
+
+#### **B. Start the Kafka broker**
+In **another terminal** (with Zookeeper already running), run:
+```tab
+bin/kafka-server-start.sh config/server.properties
+```
+*(On Windows: `bin\windows\kafka-server-start.bat config\server.properties`)*.
+
+---
+
+### **2. Create the necessary topics**
+The portal expects two topics:
+- `calculator_requests` (to receive requests).
+- `calculator_responses` (to send responses).
+
+Run in **a new terminal**:
+```bash
+# Create requests topic
+bin/kafka-topics.sh --create --topic calculator_requests --bootstrap-server localhost:9092 --partitions 1 --replication-factor 1
+
+# Create response topic
+bin/kafka-topics.sh --create --topic calculator_responses --bootstrap-server localhost:9092 --partitions 1 --replication-factor 1
+```
+*(On Windows: `bin\windows\kafka-topics.bat`)*.
+
+---
+
+### **3. Verify that the topics exist**
+List the topics to confirm:
+``` tap
+bin/kafka-topics.sh --list --bootstrap-server localhost:9092
+```
+You should see:
+```
+calculator_requests
+calculator_responses
+```
+
+---
+
+### **4. Test the message flow**
+#### **A. Consume responses (for debugging)**
+In a terminal, subscribe to the response topic:
+``` tap
+bin/kafka-console-consumer.sh --topic calculator_responses --bootstrap-server localhost:9092 --from-beginning
+```
+
+#### **B. Send a test request**
+In another terminal, send a JSON message to the request topic:
+``` tap
+echo '{"id":"op1","operation":"sum","args":{"op1":5.0,"op2":10.4}}' | bin/kafka-console-producer.sh --topic calculator_requests --bootstrap-server localhost:9092
+```
+If everything works, you'll see the response in the consumer:
+``` json
+{"id": "op1", "status": true, "result": 15.4}
+```
+
+---
+
+### **Key Notes**
+1. **Startup Order**:
+- First ZooKeeper, then Kafka.
+- If you restart, shut down Kafka first, then ZooKeeper.
+
+2. **Common Errors**:
+- If Kafka doesn't start, verify that Zookeeper is running (`netstat -tulnp | grep 2181` on Linux).
+- If messages aren't arriving, check that the topics are created correctly.
+
+3. **Retention Services**:
+- For Kafka: `Ctrl + C` in the broker terminal.
+- For Zookeeper: `Ctrl + C` in your terminal.
 
 ### Problem: No responses received
 **Diagnostic steps:**
